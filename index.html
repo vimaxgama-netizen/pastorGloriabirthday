@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Mum ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#fff8e7,#f5deb3,#d4af37);
+overflow:hidden;
+color:#5a3e1b;
+text-align:center;
+}
+
+.page{
+display:none;
+height:100vh;
+padding:20px;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+position:absolute;
+width:100%;
+}
+
+.active{
+display:flex;
+}
+
+button{
+padding:12px 24px;
+border:none;
+border-radius:12px;
+background:#d4af37;
+color:white;
+font-size:16px;
+cursor:pointer;
+margin-top:20px;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.photo{
+width:280px;
+height:350px;
+object-fit:cover;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.25);
+margin-bottom:20px;
+}
+
+.frame{
+background:white;
+padding:15px;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+#countdown{
+font-size:100px;
+font-weight:bold;
+}
+
+.floating{
+position:fixed;
+bottom:-50px;
+font-size:25px;
+animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0);
+}
+100%{
+transform:translateY(-120vh);
+}
+}
+
+#typingText{
+max-width:700px;
+line-height:1.8;
+font-size:20px;
+padding:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="congrats.mp3" type="audio/mp3">
+</audio>
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="page1">
+
+<h2>To the woman who gave me everything ❤️</h2>
+
+<div id="countdown">5</div>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="page" id="page2">
+
+<div class="frame">
+
+<img src="mom1.jpg" class="photo">
+
+</div>
+
+<h2>My Mother ❤️</h2>
+
+<button onclick="nextPage(3)">Open Message</button>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div class="page" id="page3">
+
+<img src="mom2.jpg" class="photo">
+
+<h2>
+Thank you for every sacrifice you made when nobody was watching.
+</h2>
+
+<button onclick="nextPage(4)">Next</button>
+
+</div>
+
+<!-- PAGE 4 -->
+
+<div class="page" id="page4">
+
+<img src="mom3.jpg" class="photo">
+
+<h2>
+Thank you for every lesson that shaped the person I am today.
+</h2>
+
+<button onclick="nextPage(5)">Next</button>
+
+</div>
+
+<!-- PAGE 5 -->
+
+<div class="page" id="page5">
+
+<img src="mom4.jpg" class="photo">
+
+<h2>
+Thank you for believing in me even when I doubted myself.
+</h2>
+
+<button onclick="nextPage(6)">Next</button>
+
+</div>
+
+<!-- PAGE 6 -->
+
+<div class="page" id="page6">
+
+<img src="mom5.jpg" class="photo">
+
+<h2>
+Thank you for your love, strength and endless support.
+</h2>
+
+<button onclick="nextPage(7)">Final Message</button>
+
+</div>
+
+<!-- FINAL PAGE -->
+
+<div class="page" id="page7">
+
+<h1>Happy Birthday Mum ❤️</h1>
+
+<div id="typingText"></div>
+
+<button onclick="location.reload()">
+Replay 🎂
+</button>
+
+</div>
+
+<script>
+
+let count = 5;
+
+const timer = setInterval(()=>{
+
+count--;
+
+document.getElementById("countdown").innerText = count;
+
+if(count<=0){
+
+clearInterval(timer);
+
+nextPage(2);
+
+}
+
+},1000);
+
+function nextPage(page){
+
+document.querySelectorAll(".page").forEach(p=>{
+p.classList.remove("active");
+});
+
+document.getElementById("page"+page).classList.add("active");
+
+if(page===7){
+typeMessage();
+startHearts();
+}
+
+}
+
+const message = `
+Today we celebrate not only your birthday,
+but the incredible woman you are.
+
+Thank you for your sacrifices,
+your prayers,
+your guidance
+and your love.
+
+Many of the blessings in my life are rooted
+in the things you taught me
+and the values you gave me.
+
+May God continue to bless you
+with good health,
+happiness,
+peace
+and many more beautiful years ahead.
+
+I love you and appreciate you
+more than words can fully express.
+
+Happy Birthday Mum ❤️
+`;
+
+function typeMessage(){
+
+let i=0;
+
+document.getElementById("typingText").innerHTML="";
+
+function typing(){
+
+if(i<message.length){
+
+document.getElementById("typingText").innerHTML += message.charAt(i);
+
+i++;
+
+setTimeout(typing,40);
+
+}
+
+}
+
+typing();
+
+}
+
+function startHearts(){
+
+setInterval(()=>{
+
+const heart=document.createElement("div");
+
+heart.classList.add("floating");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=
+(4+Math.random()*3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},7000);
+
+},500);
+
+}
+
+</script>
+
+</body>
+</html>
+```
+
